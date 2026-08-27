@@ -120,8 +120,8 @@
     .sparkle.s3{ animation: twinkle 2.6s ease-in-out infinite 1.7s; }
   }
   @keyframes twinkle{ 0%, 100%{ opacity: 0.15; transform: scale(0.7); } 50%{ opacity: 1; transform: scale(1.15); } }
-  #goldLight{ stop-color: var(--accent-strong); }
-  #goldDark{ stop-color: var(--accent-2); }
+  #goldLight{ stop-color: color-mix(in srgb, white 35%, var(--accent)); }
+  #goldDark{ stop-color: color-mix(in srgb, black 32%, var(--accent)); }
   #gemLight{ stop-color: #F4E7D8; }
   #gemDark{ stop-color: var(--accent); }
 

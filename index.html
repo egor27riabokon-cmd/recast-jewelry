@@ -1,0 +1,376 @@
+<title>Recast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #F3EEE4;
+    --surface: #FBF8F2;
+    --surface-2: #EDE6D6;
+    --ink: #221D14;
+    --muted: #6B6152;
+    --accent: #96742A;
+    --accent-strong: #7A5C1E;
+    --accent-ink: #FFFFFF;
+    --accent-2: #7A2E2E;
+    --line: #DED2B8;
+    --shadow: 0 24px 46px -26px rgba(30,24,10,0.35);
+
+    --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+    --font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "Courier Prime", ui-monospace, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #16130F;
+      --surface: #201C16;
+      --surface-2: #29241C;
+      --ink: #F2EAD9;
+      --muted: #A79A85;
+      --accent: #C9A34D;
+      --accent-strong: #E0BD6E;
+      --accent-ink: #16130F;
+      --accent-2: #A6473F;
+      --line: #362F24;
+      --shadow: 0 28px 54px -22px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #16130F;
+    --surface: #201C16;
+    --surface-2: #29241C;
+    --ink: #F2EAD9;
+    --muted: #A79A85;
+    --accent: #C9A34D;
+    --accent-strong: #E0BD6E;
+    --accent-ink: #16130F;
+    --accent-2: #A6473F;
+    --line: #362F24;
+    --shadow: 0 28px 54px -22px rgba(0,0,0,0.6);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+
+  body{
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  img, svg{ display: block; max-width: 100%; }
+  .wrap{ max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+
+  .eyebrow{
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  h1, h2, h3{ font-family: var(--font-display); font-weight: 500; text-wrap: balance; margin: 0; }
+  p{ margin: 0; }
+  .measure{ max-width: 58ch; }
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  header.site{
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{ display: flex; align-items: center; justify-content: space-between; padding: 20px clamp(20px, 5vw, 56px); }
+  .mark{ font-family: var(--font-display); font-size: 22px; letter-spacing: 0.03em; }
+  .nav-links{ display: flex; gap: clamp(16px, 3vw, 34px); list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .nav-links a{ text-decoration: none; color: var(--muted); transition: color 200ms ease; }
+  .nav-links a:hover{ color: var(--ink); }
+  @media (max-width: 640px){ .nav-links{ display: none; } }
+
+  /* Hero */
+  .hero{ position: relative; overflow: hidden; padding: clamp(40px, 8vw, 88px) 0 clamp(56px, 8vw, 96px); }
+  .hero-grid{ position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 6vw, 64px); align-items: center; }
+  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
+  .hero h1{ font-size: clamp(2.4rem, 5.2vw, 3.8rem); line-height: 1.08; font-style: italic; }
+  .hero-sub{ margin-top: 22px; color: var(--muted); max-width: 46ch; font-size: 17px; }
+  .cta-row{ display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+  .btn{
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px;
+    font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: transform 180ms ease, background 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+  .btn:active{ transform: translateY(1px); }
+  .btn-solid{ background: var(--accent); color: var(--accent-ink); }
+  .btn-solid:hover{ background: var(--accent-strong); }
+  .btn-line{ background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn-line:hover{ border-color: var(--accent); color: var(--accent); }
+
+  .ring-stage{ position: relative; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+  .ring-illustration{ width: min(280px, 60vw); filter: drop-shadow(0 26px 26px rgba(20,14,4,0.35)); overflow: visible; }
+  .band{ fill: none; stroke: url(#goldGrad); }
+  .gem{ fill: url(#gemGrad); }
+  .gem-facet{ stroke: rgba(255,255,255,0.5); stroke-width: 1; }
+  .sparkle{ fill: var(--accent-strong); }
+  @media (prefers-reduced-motion: no-preference){
+    .sparkle.s1{ animation: twinkle 2.6s ease-in-out infinite; }
+    .sparkle.s2{ animation: twinkle 2.6s ease-in-out infinite 0.9s; }
+    .sparkle.s3{ animation: twinkle 2.6s ease-in-out infinite 1.7s; }
+  }
+  @keyframes twinkle{ 0%, 100%{ opacity: 0.15; transform: scale(0.7); } 50%{ opacity: 1; transform: scale(1.15); } }
+  #goldLight{ stop-color: var(--accent-strong); }
+  #goldDark{ stop-color: var(--accent-2); }
+  #gemLight{ stop-color: #F4E7D8; }
+  #gemDark{ stop-color: var(--accent); }
+
+  section{ padding: clamp(60px, 9vw, 108px) 0; }
+  .section-head{ display: flex; flex-direction: column; gap: 10px; margin-bottom: clamp(32px, 5vw, 52px); }
+  .section-head h2{ font-size: clamp(1.9rem, 3.5vw, 2.6rem); }
+
+  /* How it works */
+  .how{ border-top: 1px solid var(--line); }
+  .how-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 44px); }
+  @media (max-width: 760px){ .how-grid{ grid-template-columns: 1fr; } }
+  .how-step{ border-top: 2px solid var(--accent); padding-top: 18px; }
+  .how-step .step-num{ font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .how-step h3{ margin-top: 10px; font-size: 1.3rem; font-style: italic; }
+  .how-step p{ margin-top: 10px; color: var(--muted); font-size: 14.5px; }
+
+  /* Pieces */
+  .pieces{ background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .pieces-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  @media (max-width: 860px){ .pieces-grid{ grid-template-columns: repeat(2, 1fr); } }
+  .piece-card{
+    background: var(--surface); padding: 26px 20px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+  .piece-card.in{ opacity: 1; transform: none; }
+  .piece-card:nth-child(2){ transition-delay: 70ms; }
+  .piece-card:nth-child(3){ transition-delay: 140ms; }
+  .piece-card:nth-child(4){ transition-delay: 210ms; }
+  .piece-icon{ width: 72px; height: 72px; }
+  .piece-name{ font-family: var(--font-display); font-size: 1.15rem; font-style: italic; }
+  .piece-note{ font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+  /* Provenance */
+  .provenance{ border-top: 1px solid var(--line); }
+  .prov-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 70px); }
+  @media (max-width: 760px){ .prov-grid{ grid-template-columns: 1fr; } }
+  .card-cert{
+    background: var(--surface); border: 1px solid var(--line); border-radius: 2px;
+    padding: 26px 24px; box-shadow: var(--shadow);
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--muted);
+  }
+  .card-cert .cert-title{ font-family: var(--font-display); font-style: italic; color: var(--ink); font-size: 1.2rem; margin-bottom: 14px; }
+  .card-cert dl{ display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; }
+  .card-cert dt{ color: var(--muted); }
+  .card-cert dd{ margin: 0; text-align: right; color: var(--ink); }
+
+  /* Contact */
+  .contact{ border-top: 1px solid var(--line); }
+  .contact-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 70px); align-items: start; }
+  @media (max-width: 760px){ .contact-grid{ grid-template-columns: 1fr; } }
+  table.plan{ width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.plan td{ padding: 10px 0; border-top: 1px solid var(--line); }
+  table.plan td:last-child{ text-align: right; font-family: var(--font-mono); color: var(--muted); }
+
+  footer{ border-top: 1px solid var(--line); padding: 40px 0 48px; }
+  .foot-row{ display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .foot-links{ display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .foot-links a{ text-decoration: none; color: var(--muted); }
+  .foot-links a:hover{ color: var(--ink); }
+  .foot-fine{ margin-top: 22px; font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+
+  .reveal{ opacity: 0; transform: translateY(16px); transition: opacity 700ms ease, transform 700ms ease; }
+  .reveal.in{ opacity: 1; transform: none; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop id="goldLight" offset="0"/>
+      <stop id="goldDark" offset="1"/>
+    </linearGradient>
+    <radialGradient id="gemGrad" cx="35%" cy="30%" r="75%">
+      <stop id="gemLight" offset="0"/>
+      <stop id="gemDark" offset="1"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<header class="site">
+  <nav class="nav wrap">
+    <span class="mark">Recast</span>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pieces">Pieces</a></li>
+      <li><a href="#provenance">Provenance</a></li>
+      <li><a href="#contact">Consult</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Your gold, remade</span>
+        <h1>Your grandmother's ring, remade — not replaced.</h1>
+        <p class="hero-sub">Recast melts down gold that's already yours — an old band, a broken chain, earrings you never wear — and casts it into something you will. Same metal, same history, new form.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="#contact">Book a consultation</a>
+          <a class="btn btn-line" href="#pieces">See recent pieces</a>
+        </div>
+      </div>
+      <div class="ring-stage">
+        <svg class="ring-illustration" viewBox="0 0 200 220" aria-hidden="true">
+          <circle class="band" cx="100" cy="130" r="58" stroke-width="20"/>
+          <g transform="translate(100,60)">
+            <polygon class="gem" points="0,-32 22,-16 22,14 0,32 -22,14 -22,-16"/>
+            <line class="gem-facet" x1="0" y1="-32" x2="0" y2="32"/>
+            <line class="gem-facet" x1="-22" y1="-16" x2="22" y2="14"/>
+            <line class="gem-facet" x1="-22" y1="14" x2="22" y2="-16"/>
+          </g>
+          <path class="sparkle s1" d="M148 44 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+          <path class="sparkle s2" d="M56 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 z"/>
+          <path class="sparkle s3" d="M132 90 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Three visits, start to finish</span>
+        <h2>How it works</h2>
+      </div>
+      <div class="how-grid reveal">
+        <div class="how-step">
+          <div class="step-num">01 — WEEK 1</div>
+          <h3>Bring what you have</h3>
+          <p>Old gold in any condition — bent, broken, out of fashion. We weigh it, test the karat, and photograph it before anything is touched.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">02 — WEEK 2–5</div>
+          <h3>We melt and cast</h3>
+          <p>Your metal goes into its own crucible, not a shared batch. What comes out is the same gold, cast into the new piece's mold.</p>
+        </div>
+        <div class="how-step">
+          <div class="step-num">03 — WEEK 6</div>
+          <h3>You wear it new</h3>
+          <p>Set, polished, and hallmarked. You leave with the finished piece and a card noting exactly where its gold came from.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pieces" id="pieces">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Recent work, all client gold</span>
+        <h2>Pieces</h2>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="pieces-grid">
+        <div class="piece-card">
+          <svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="58" r="30" fill="none" stroke="url(#goldGrad)" stroke-width="10"/><polygon points="50,20 62,30 62,42 50,52 38,42 38,30" fill="url(#gemGrad)"/></svg>
+          <div class="piece-name">Signet, reset</div>
+          <div class="piece-note">Recast from a 1962<br>wedding band · 6.2g · 18k</div>
+        </div>
+        <div class="piece-card">
+          <svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="8" x2="50" y2="34" stroke="url(#goldGrad)" stroke-width="3"/><path d="M50 34 C 34 34, 34 66, 50 78 C 66 66, 66 34, 50 34 Z" fill="url(#gemGrad)"/></svg>
+          <div class="piece-name">Teardrop pendant</div>
+          <div class="piece-note">Recast from three<br>mismatched rings · 4.8g · 14k</div>
+        </div>
+        <div class="piece-card">
+          <svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="50" r="9" fill="url(#gemGrad)"/><circle cx="65" cy="50" r="9" fill="url(#gemGrad)"/><line x1="35" y1="35" x2="35" y2="41" stroke="url(#goldGrad)" stroke-width="3"/><line x1="65" y1="35" x2="65" y2="41" stroke="url(#goldGrad)" stroke-width="3"/></svg>
+          <div class="piece-name">Stud pair</div>
+          <div class="piece-note">Recast from a single<br>broken earring · 2.1g · 18k</div>
+        </div>
+        <div class="piece-card">
+          <svg class="piece-icon" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="32" fill="none" stroke="url(#goldGrad)" stroke-width="9"/></svg>
+          <div class="piece-name">Plain bangle</div>
+          <div class="piece-note">Recast from a tangle<br>of old chains · 11.4g · 18k</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="provenance" id="provenance">
+    <div class="wrap prov-grid">
+      <div class="reveal">
+        <span class="eyebrow">Every piece keeps its paperwork</span>
+        <h2 style="margin-top: 12px;">The card that comes with it</h2>
+        <p class="measure" style="margin-top: 18px; color: var(--muted);">We don't just hand back a new piece — we hand back a record. Where the gold came from, what it weighed, when it was melted, who cast it. The story doesn't end when the old piece is gone; it just changes shape.</p>
+        <p class="measure" style="margin-top: 16px; color: var(--muted);">Most of what we melt down is worth more as a memory than as bullion. The card is how that memory survives the fire.</p>
+      </div>
+      <div class="card-cert reveal">
+        <div class="cert-title">Provenance — No. 0472</div>
+        <dl>
+          <dt>Source piece</dt><dd>Wedding band, 1962</dd>
+          <dt>Original weight</dt><dd>6.2 g</dd>
+          <dt>Karat (tested)</dt><dd>18k</dd>
+          <dt>Melted</dt><dd>14 March</dd>
+          <dt>Cast into</dt><dd>Signet, reset</dd>
+          <dt>Finished weight</dt><dd>5.7 g</dd>
+          <dt>Hallmarked by</dt><dd>R. Aldana</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Consult</span>
+        <h2 style="margin-top: 12px; margin-bottom: 22px; font-size: clamp(1.6rem, 3vw, 2rem);">Bring it in, no obligation</h2>
+        <p class="measure" style="color: var(--muted);">A first consultation is free and doesn't commit you to anything — we'll weigh what you bring, test the karat, and talk through what it could become. Most people decide within a week.</p>
+      </div>
+      <div class="reveal">
+        <table class="plan">
+          <tr><td>Consultation</td><td>Free, 30 min</td></tr>
+          <tr><td>Typical turnaround</td><td>5–6 weeks</td></tr>
+          <tr><td>Minimum gold weight</td><td>2 g</td></tr>
+          <tr><td>Studio visits</td><td>By appointment</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="mark">Recast</span>
+      <ul class="foot-links">
+        <li><a href="#pieces">Pieces</a></li>
+        <li><a href="#contact">Consult</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <p class="foot-fine">Every gram accounted for · one crucible per client · hallmarked on completion</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal, .piece-card');
+  if ('IntersectionObserver' in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
